@@ -14,6 +14,7 @@
   "vercel": true,
   "git init": true,
   "git add": true,
-  "git commit": true
+  "git commit": true,
+  "npx vercel@latest": true
  }
 }
