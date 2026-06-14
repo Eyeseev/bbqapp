@@ -1,0 +1,19 @@
+{
+ "chat.tools.terminal.autoApprove": {
+  "npm create": true,
+  "npm install": true,
+  "/^cd '/Users/vic/Code 2026/bbq-app' && node <<'NODE'\nconst fs = require\\('fs'\\);\nconst path = require\\('path'\\);\nconst text = fs\\.readFileSync\\(path\\.join\\(process\\.cwd\\(\\),'src/App\\.tsx'\\),'utf8'\\);\nconst start = text\\.indexOf\\('const defaultTasks: Task\\[\\] = \\['\\);\nconst end = text\\.indexOf\\('function getStoredTasks\\(\\)', start\\);\nif \\(start < 0 \\|\\| end < 0\\) \\{\n  console\\.error\\('Could not locate defaultTasks block'\\);\n  process\\.exit\\(1\\);\n\\}\nconst block = text\\.slice\\(start \\+ text\\.slice\\(start\\)\\.indexOf\\('\\['\\), end\\);\nconst arrText = block\\.replace\\(/\\\\bTask\\\\\\[\\\\\\]\\|:\\\\s\\*Task\\\\\\[\\\\\\]\\|\\\\bTask\\\\\\[\\\\\\]/g,''\\);\n// Very simple transform: convert single quotes to double quotes for JSON, but keep apostrophes\nlet jsonText = arrText\\.replace\\(/\\(\\['\"\\]\\)\\(\\?:\\\\\\\\\\.\\|\\[\\^\\\\\\\\\\]\\)\\*\\?\\\\1/g, \\(match\\) => \\{\n  if \\(match\\.startsWith\\(\"'\"\\)\\) \\{\n    return JSON\\.stringify\\(match\\.slice\\(1,-1\\)\\.replace\\(/\\\\\\\\'/g,\"'\"\\)\\)\\.replace\\(/\\\\\\\\\\\\\\\\/g,'\\\\\\\\'\\);\n  \\}\n  return match;\n\\}\\);\njsonText = jsonText\\.replace\\(/\\\\b\\(\\[a-zA-Z0-9_\\]\\+\\):/g,'\"\\$1\":'\\);\njsonText = jsonText\\.replace\\(/\\\\bundefined\\\\b/g,'null'\\);\njsonText = jsonText\\.replace\\(/\\\\n\\\\s\\*\\\\\\}/g,'\\\\n  \\}'\\);\njsonText = '\\[' \\+ jsonText\\.slice\\(jsonText\\.indexOf\\('\\['\\)\\+1, jsonText\\.lastIndexOf\\('\\]'\\)\\) \\+ '\\]';\ntry \\{\n  const tasks = JSON\\.parse\\(jsonText\\);\n  console\\.log\\('count', tasks\\.length\\);\n  const counts = tasks\\.reduce\\(\\(acc, task\\)=>\\{\n    acc\\.status = acc\\.status \\|\\| \\{\\};\n    acc\\.section = acc\\.section \\|\\| \\{\\};\n    acc\\.category = acc\\.category \\|\\| \\{\\};\n    acc\\.status\\[task\\.status\\] = \\(acc\\.status\\[task\\.status\\]\\|\\|0\\)\\+1;\n    acc\\.section\\[task\\.section\\] = \\(acc\\.section\\[task\\.section\\]\\|\\|0\\)\\+1;\n    acc\\.category\\[task\\.category\\] = \\(acc\\.category\\[task\\.category\\]\\|\\|0\\)\\+1;\n    return acc;\n  \\}, \\{\\}\\);\n  console\\.log\\(JSON\\.stringify\\(counts, null, 2\\)\\);\n\\} catch \\(e\\) \\{\n  console\\.error\\(e\\);\n  process\\.exit\\(1\\);\n\\}\nNODE$/": {
+   "approve": true,
+   "matchCommandLine": true
+  },
+  "awk": true,
+  "uniq": true,
+  "git remote": true,
+  "/usr/bin/env": true,
+  "command": true,
+  "vercel": true,
+  "git init": true,
+  "git add": true,
+  "git commit": true
+ }
+}
